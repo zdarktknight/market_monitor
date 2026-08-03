@@ -1370,6 +1370,168 @@ def log_index_results(args, total_return, contributions):
         )
 
 
+def direct_monitor_source_config(source_config):
+    return {
+        key: value
+        for key, value in source_config.items()
+        if key != "fallback"
+    }
+
+
+def find_fund_for_top_holdings_fallback(fallback_config):
+    fund_code = str(fallback_config.get("fund_code") or "").strip()
+    holdings_path = fallback_config.get("fund_holdings") or RECENT_CLOSE_CACHE_PATH.with_name(
+        "fund_holdings.json"
+    )
+    funds, _ = load_fund_holdings(holdings_path)
+    for fund in funds:
+        fund_codes = {
+            str(fund.get("fund_code") or "").strip(),
+            str(fund.get("candidate_code") or "").strip(),
+            str(fund.get("holdings_source_code") or "").strip(),
+        }
+        if fund_code in fund_codes:
+            return fund
+    raise ValueError(f"can not find top holdings fund_code: {fund_code}")
+
+
+def build_top_holdings_monitor_row(
+    name,
+    weight,
+    fallback_config,
+    sources,
+    quote_cache,
+    secid_cache,
+):
+    fund = find_fund_for_top_holdings_fallback(fallback_config)
+    estimated_return, holding_results = calc_holdings_estimated_return(
+        fund,
+        sources,
+        quote_cache,
+        secid_cache,
+    )
+    synthetic_previous_close = 1.0
+    synthetic_current_close = synthetic_previous_close * (1 + estimated_return)
+    contribution = weight * estimated_return
+    fund_code = str(fallback_config.get("fund_code") or fund.get("fund_code") or "")
+    holding_errors = [
+        f"{holding['stock_name']}: {holding['error']}"
+        for holding in holding_results
+        if holding.get("error")
+    ]
+    return {
+        "name": name,
+        "yesterday_close": synthetic_previous_close,
+        "today_close": synthetic_current_close,
+        "weight": weight,
+        "return": estimated_return,
+        "realtime_return": estimated_return,
+        "contribution": contribution,
+        "source": "top_holdings_estimate",
+        "symbol": fund_code,
+        "yesterday_date": "synthetic",
+        "today_date": date.today().isoformat(),
+        "change": synthetic_current_close - synthetic_previous_close,
+        "history": [],
+        "return_method": "top_holdings_estimate",
+        "holdings": holding_results,
+        "error": "; ".join(holding_errors),
+    }
+
+
+def build_direct_monitor_row(
+    name,
+    weight,
+    source_config,
+    sources,
+    close_cache_items,
+    update_history=False,
+):
+    source, symbol, quote = fetch_realtime_quote(
+        name,
+        source_config,
+        sources,
+    )
+    previous_close = quote["previous_close"]
+    current_close = quote["current_close"]
+    cache_item = close_cache_items.get(name) or {}
+    history_source = cache_item.get("source") or source
+    history_symbol = cache_item.get("symbol") or symbol
+    close_history = normalize_recent_close_rows(
+        cache_item.get("rows") or [],
+        limit=RECENT_CLOSE_LIMIT,
+    )
+    if should_refresh_recent_close_history(
+        cache_item,
+        quote["date"],
+        limit=RECENT_CLOSE_LIMIT,
+    ):
+        try:
+            history_source, history_symbol, fetched_history = fetch_recent_close_history(
+                name,
+                source_config,
+                sources,
+                limit=RECENT_CLOSE_LIMIT + (0 if update_history else 1),
+            )
+            if not update_history:
+                fetched_history = [
+                    row for row in fetched_history
+                    if row["date"] != quote["date"]
+                ]
+            close_history = merge_recent_close_rows(
+                close_history,
+                fetched_history,
+                limit=RECENT_CLOSE_LIMIT,
+            )
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logger.warning("%s close history failed: %s", name, e)
+    if update_history:
+        close_history = merge_recent_close_rows(
+            close_history,
+            [{"date": quote["date"], "close": current_close}],
+            limit=RECENT_CLOSE_LIMIT,
+        )
+    cache_changed = (
+        cache_item.get("source") != history_source
+        or cache_item.get("symbol") != history_symbol
+        or normalize_recent_close_rows(
+            cache_item.get("rows") or [],
+            limit=RECENT_CLOSE_LIMIT,
+        )
+        != close_history
+    )
+
+    if previous_close == 0:
+        raise ValueError(f"{name} previous close must not be 0")
+    daily_return = current_close / previous_close - 1
+    realtime_return = quote["return"]
+    contribution = weight * daily_return
+    row = {
+        "name": name,
+        "yesterday_close": previous_close,
+        "today_close": current_close,
+        "weight": weight,
+        "return": daily_return,
+        "realtime_return": realtime_return,
+        "contribution": contribution,
+        "source": source,
+        "symbol": symbol,
+        "yesterday_date": "previous_close",
+        "today_date": quote["date"],
+        "change": quote.get("change"),
+        "history": close_history,
+    }
+    cache_item = None
+    if cache_changed:
+        cache_item = {
+            "source": history_source,
+            "symbol": history_symbol,
+            "updated_at": datetime.now().isoformat(timespec="seconds"),
+            "rows": close_history,
+        }
+    return row, cache_item
+
+
 def build_index_monitor_snapshot(
     weights,
     sources,
@@ -1384,95 +1546,51 @@ def build_index_monitor_snapshot(
     close_cache = load_recent_close_cache()
     close_cache_items = close_cache.setdefault("items", {})
     close_cache_dirty = False
+    quote_cache = {}
+    secid_cache = {}
     total_return = 0.0
     rows = []
     for name, weight in weights.items():
-        source, symbol, quote = fetch_realtime_quote(
-            name,
-            index_sources[name],
-            sources,
-        )
-        previous_close = quote["previous_close"]
-        current_close = quote["current_close"]
-        cache_item = close_cache_items.get(name) or {}
-        history_source = cache_item.get("source") or source
-        history_symbol = cache_item.get("symbol") or symbol
-        close_history = normalize_recent_close_rows(
-            cache_item.get("rows") or [],
-            limit=RECENT_CLOSE_LIMIT,
-        )
-        if should_refresh_recent_close_history(
-            cache_item,
-            quote["date"],
-            limit=RECENT_CLOSE_LIMIT,
-        ):
+        source_config = index_sources[name]
+        fallback_config = source_config.get("fallback") if isinstance(source_config, dict) else None
+        direct_source_config = direct_monitor_source_config(source_config)
+        row = None
+        cache_item = None
+        if direct_source_config:
             try:
-                history_source, history_symbol, fetched_history = fetch_recent_close_history(
+                row, cache_item = build_direct_monitor_row(
                     name,
-                    index_sources[name],
+                    weight,
+                    direct_source_config,
                     sources,
-                    limit=RECENT_CLOSE_LIMIT + (0 if update_history else 1),
+                    close_cache_items,
+                    update_history=update_history,
                 )
-                if not update_history:
-                    fetched_history = [
-                        row for row in fetched_history
-                        if row["date"] != quote["date"]
-                    ]
-                close_history = merge_recent_close_rows(
-                    close_history,
-                    fetched_history,
-                    limit=RECENT_CLOSE_LIMIT,
+            except Exception as e:
+                if not fallback_config:
+                    raise
+                logger.warning(
+                    "%s direct quote failed; use top holdings fallback: %s",
+                    name,
+                    e,
                 )
-            except Exception as e:  # pylint: disable=broad-exception-caught
-                logger.warning("%s close history failed: %s", name, e)
-        if update_history:
-            close_history = merge_recent_close_rows(
-                close_history,
-                [{"date": quote["date"], "close": current_close}],
-                limit=RECENT_CLOSE_LIMIT,
+        if row is None:
+            if not fallback_config:
+                raise ValueError(f"missing direct monitor source config: {name}")
+            row = build_top_holdings_monitor_row(
+                name,
+                weight,
+                fallback_config,
+                sources,
+                quote_cache,
+                secid_cache,
             )
-        cache_changed = (
-            cache_item.get("source") != history_source
-            or cache_item.get("symbol") != history_symbol
-            or normalize_recent_close_rows(
-                cache_item.get("rows") or [],
-                limit=RECENT_CLOSE_LIMIT,
-            )
-            != close_history
-        )
-        if cache_changed:
-            new_cache_item = {
-                "source": history_source,
-                "symbol": history_symbol,
-                "updated_at": datetime.now().isoformat(timespec="seconds"),
-                "rows": close_history,
-            }
-            close_cache_items[name] = new_cache_item
-            close_cache_dirty = True
 
-        if previous_close == 0:
-            raise ValueError(f"{name} previous close must not be 0")
-        daily_return = current_close / previous_close - 1
-        realtime_return = quote["return"]
-        contribution = weight * daily_return
-        total_return += contribution
-        rows.append(
-            {
-                "name": name,
-                "yesterday_close": previous_close,
-                "today_close": current_close,
-                "weight": weight,
-                "return": daily_return,
-                "realtime_return": realtime_return,
-                "contribution": contribution,
-                "source": source,
-                "symbol": symbol,
-                "yesterday_date": "previous_close",
-                "today_date": quote["date"],
-                "change": quote.get("change"),
-                "history": close_history,
-            }
-        )
+        if cache_item:
+            close_cache_items[name] = cache_item
+            close_cache_dirty = True
+        total_return += row["contribution"]
+        rows.append(row)
     if close_cache_dirty:
         save_recent_close_cache(close_cache)
     rows.sort(key=lambda row: row["weight"], reverse=True)

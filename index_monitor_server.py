@@ -19,8 +19,9 @@ from index_monitor_utils import (
 
 logger = logging.getLogger(__name__)
 
-SHANGHAI_PREFIXES = ("51", "56", "58")
-SHENZHEN_PREFIXES = ("15", "16", "18")
+SHANGHAI_PREFIXES = ("5", "6", "9")
+SHENZHEN_PREFIXES = ("0", "1", "2", "3")
+MONITOR_ITEM_KINDS = {"index", "etf", "stock", "fund"}
 
 
 class ServerBindError(RuntimeError):
@@ -45,19 +46,19 @@ def load_monitor_weights(weights_path, normalize=False):
     return {key: value / total for key, value in weights.items()}
 
 
-def normalize_etf_code(code):
-    """把用户输入的 ETF 代码规范成 6 位数字，方便后续推导行情 symbol。"""
+def normalize_security_code(code):
+    """把用户输入的证券代码规范成 6 位数字，方便后续推导行情 symbol。"""
 
     code = str(code).strip()
     if not code.isdigit() or len(code) != 6:
-        raise ValueError(f"ETF code must be a 6-digit number: {code}")
+        raise ValueError(f"security code must be a 6-digit number: {code}")
     return code
 
 
-def infer_a_share_etf_sources(code):
-    """根据 A 股 ETF 代码推导腾讯和东方财富的行情 symbol。"""
+def infer_a_share_sources(code):
+    """根据 A 股证券代码推导腾讯和东方财富的行情 symbol。"""
 
-    code = normalize_etf_code(code)
+    code = normalize_security_code(code)
     if code.startswith(SHANGHAI_PREFIXES):
         return {
             "tencent": f"sh{code}",
@@ -68,7 +69,7 @@ def infer_a_share_etf_sources(code):
             "tencent": f"sz{code}",
             "eastmoney": f"0.{code}",
         }
-    raise ValueError(f"can not infer exchange for ETF code: {code}")
+    raise ValueError(f"can not infer exchange for security code: {code}")
 
 
 def load_monitor_config(config_path, normalize=False):
@@ -91,15 +92,31 @@ def load_monitor_config(config_path, normalize=False):
             raise ValueError(f"duplicated monitor item name: {name}")
         if "weight" not in item:
             raise ValueError(f"monitor item must contain weight: {name}")
+        kind = str(item.get("kind") or "").strip()
+        if kind and kind not in MONITOR_ITEM_KINDS:
+            raise ValueError(
+                f"monitor item kind must be one of {sorted(MONITOR_ITEM_KINDS)}: {name}"
+            )
 
         weights[name] = float(item["weight"])
+        source_config = {}
         item_sources = item.get("sources")
         if item_sources:
-            index_sources[name] = item_sources
+            source_config.update(item_sources)
         elif item.get("code"):
-            index_sources[name] = infer_a_share_etf_sources(item["code"])
-        else:
-            raise ValueError(f"monitor item must contain code or sources: {name}")
+            source_config.update(infer_a_share_sources(item["code"]))
+
+        fallback = item.get("fallback")
+        if fallback:
+            if fallback.get("type") != "top_holdings":
+                raise ValueError(f"unsupported fallback type for {name}: {fallback}")
+            if not fallback.get("fund_code"):
+                raise ValueError(f"top_holdings fallback must contain fund_code: {name}")
+            source_config["fallback"] = fallback
+
+        if not source_config:
+            raise ValueError(f"monitor item must contain code, sources, or fallback: {name}")
+        index_sources[name] = source_config
 
     if normalize or config.get("normalize_weights"):
         total = sum(weights.values())

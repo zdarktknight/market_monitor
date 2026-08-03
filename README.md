@@ -1,6 +1,6 @@
 # Market Monitor
 
-一个本地运行的市场监控小工具，用来跟踪一组指数或 ETF 的实时涨跌、组合贡献和最近 10 日走势。
+一个本地运行的市场监控小工具，用来跟踪一组指数、ETF 或个股的实时涨跌、组合贡献和最近 10 日走势。
 
 ## 快速开始
 
@@ -29,7 +29,7 @@ http://127.0.0.1:6670/
 推荐使用 `--monitor-config` 指定一个 JSON 配置文件：
 
 ```bash
-python3 index_monitor_server.py --monitor-config monitor_items.example.json
+python3 index_monitor_server.py --monitor-config monitor_items.default.json
 ```
 
 配置文件示例：
@@ -41,21 +41,30 @@ python3 index_monitor_server.py --monitor-config monitor_items.example.json
   "items": [
     {
       "name": "华安黄金ETF",
+      "kind": "etf",
       "code": "518880",
       "weight": 0.0422
     },
     {
       "name": "恒生红利低波ETF",
+      "kind": "etf",
       "code": "159545",
       "weight": 0.1371
     },
     {
       "name": "恒生科技",
+      "kind": "index",
       "weight": 0.0607,
       "sources": {
         "tencent": "hkHSTECH",
         "eastmoney": "124.HSTECH"
       }
+    },
+    {
+      "name": "中国石油",
+      "kind": "stock",
+      "code": "601857",
+      "weight": 0.05
     }
   ]
 }
@@ -63,18 +72,41 @@ python3 index_monitor_server.py --monitor-config monitor_items.example.json
 
 字段说明：
 
-- `items`: 要跟踪的指数或 ETF 列表，必填。
+- `items`: 要跟踪的指数、ETF 或个股列表，必填。
 - `name`: 页面展示名，也是该条目的唯一名称。
+- `kind`: 条目类型，选填，可写 `index`、`etf`、`stock` 或 `fund`。这个字段用于说明配置含义，不影响行情查询逻辑。
 - `weight`: 组合权重，`0.1371` 表示 13.71%。
-- `code`: 6 位 A 股 ETF 代码。程序会自动推导腾讯和东方财富 symbol。
+- `code`: 6 位 A 股证券代码。程序会自动推导腾讯和东方财富 symbol。
 - `sources`: 特殊品种使用的手动行情配置。配置了 `sources` 时，不需要 `code`。
 - `sources` 顶层字段: 行情源 fallback 顺序，默认可用 `["tencent", "eastmoney"]`。
 - `normalize_weights`: 是否把权重归一化到总和为 1。
 
-A 股 ETF 代码自动推导规则：
+A 股证券代码自动推导规则：
 
-- `51`、`56`、`58` 开头按上交所处理，例如 `518880` -> `sh518880` / `1.518880`。
-- `15`、`16`、`18` 开头按深交所处理，例如 `159545` -> `sz159545` / `0.159545`。
+- `5`、`6`、`9` 开头按上交所处理，例如 `518880` -> `sh518880` / `1.518880`，`601857` -> `sh601857` / `1.601857`。
+- `0`、`1`、`2`、`3` 开头按深交所处理，例如 `159545` -> `sz159545` / `0.159545`，`300750` -> `sz300750` / `0.300750`。
+
+前十持仓估算 fallback 示例：
+
+```json
+{
+  "name": "富国红利精选估算",
+  "kind": "fund",
+  "weight": 0.1157,
+  "fallback": {
+    "type": "top_holdings",
+    "fund_code": "009108"
+  }
+}
+```
+
+可以同时配置 `code` 或 `sources` 和 `fallback`。monitor 会优先使用直接行情，直接行情失败时再用 `fund_holdings.json` 中对应基金的前十持仓估算涨跌。
+
+`top_holdings` fallback 字段说明：
+
+- `type`: 固定写 `top_holdings`。
+- `fund_code`: 用于在 `fund_holdings.json` 里查找前十持仓的基金代码。也可以填底层 ETF 代码，只要它出现在 `fund_code`、`candidate_code` 或 `holdings_source_code` 中。
+- `fund_holdings`: 可选，指定其他持仓文件路径；不填则默认使用当前目录的 `fund_holdings.json`。
 
 ## 常用命令
 
@@ -96,7 +128,7 @@ python3 index_monitor_server.py --interval 300
 python3 index_monitor_server.py --weights weights.json
 ```
 
-`--weights` 只配置名称和权重，名称必须已经存在于代码默认行情配置中。需要自由添加 ETF 时，请使用 `--monitor-config`。
+`--weights` 只配置名称和权重，名称必须已经存在于代码默认行情配置中。需要自由添加证券时，请使用 `--monitor-config`。
 
 ## API
 
@@ -109,7 +141,7 @@ GET /api/snapshot
 返回内容包含：
 
 - `snapshot.total_return`: 组合整体涨跌。
-- `snapshot.rows`: 每个指数或 ETF 的价格、权重、涨跌、贡献、行情源和历史走势。
+- `snapshot.rows`: 每个指数、ETF、个股或估算条目的价格、权重、涨跌、贡献、行情源和历史走势。
 - `error`: 最近一次刷新错误。
 - `next_refresh_at`: 下一次刷新时间戳。
 - `market_status`: `open` 或 `closed`。
@@ -123,7 +155,9 @@ GET /api/snapshot
 - `templates/index.html`: 页面 HTML 模板。
 - `static/monitor.css`: 页面样式。
 - `static/monitor.js`: 倒计时脚本。
-- `monitor_items.example.json`: 自定义 monitor 配置示例。
+- `monitor_items.default.json`: 当前默认使用的 6 项监控配置。
+- `monitor_items.example.json`: 自定义 monitor 综合示例，包含指数、ETF 和个股。
+- `monitor_items.fallback.example.json`: 包含前十持仓估算 fallback 的配置示例。
 - `index_recent_closes_cache.json`: 最近收盘价缓存。
 
 ## 注意事项

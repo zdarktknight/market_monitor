@@ -1,0 +1,18 @@
+{
+  "sources": ["tencent", "eastmoney"],
+  "items": [
+    {
+      "name": "富国红利精选估算",
+      "weight": 0.1157,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "009108"
+      }
+    },
+    {
+      "name": "华安黄金ETF",
+      "code": "518880",
+      "weight": 0.0422
+    }
+  ]
+}

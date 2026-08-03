@@ -1,0 +1,65 @@
+{
+  "sources": ["tencent", "eastmoney"],
+  "normalize_weights": false,
+  "items": [
+    {
+      "name": "沪深300",
+      "kind": "index",
+      "weight": 0.1967,
+      "sources": {
+        "tencent": "sh000300",
+        "eastmoney": "1.000300"
+      }
+    },
+    {
+      "name": "科创50",
+      "kind": "index",
+      "weight": 0.0832,
+      "sources": {
+        "tencent": "sh000688",
+        "eastmoney": "1.000688"
+      }
+    },
+    {
+      "name": "恒生科技",
+      "kind": "index",
+      "weight": 0.0607,
+      "sources": {
+        "tencent": "hkHSTECH",
+        "eastmoney": "124.HSTECH"
+      }
+    },
+    {
+      "name": "华安黄金ETF",
+      "kind": "etf",
+      "code": "518880",
+      "weight": 0.0422
+    },
+    {
+      "name": "恒生红利低波ETF",
+      "kind": "etf",
+      "code": "159545",
+      "weight": 0.1371,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "159545"
+      }
+    },
+    {
+      "name": "港股通创新药ETF",
+      "kind": "etf",
+      "code": "159316",
+      "weight": 0.0443,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "159316"
+      }
+    },
+    {
+      "name": "长鑫存储",
+      "kind": "stock",
+      "code": "688825",
+      "weight": 0
+    }
+  ]
+}
