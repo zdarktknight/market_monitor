@@ -1,0 +1,1193 @@
+{
+  "generated_at": "2026-07-07",
+  "source": "eastmoney",
+  "funds": [
+    {
+      "query": "易方达恒生港股通高股息低波",
+      "candidate_code": "021458",
+      "portfolio_weight": 0.1371,
+      "fund_code": "021458",
+      "fund_name": "易方达恒生红利低波ETF联接C",
+      "fund_type": "指数型-股票",
+      "holdings_source_code": "159545",
+      "holdings_source_name": "恒生红利低波ETF易方达",
+      "holdings_source_reason": "mapped_to_underlying_etf",
+      "report_date": "2026-03-31",
+      "report_title": "恒生红利低波ETF易方达  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "00316",
+          "stock_name": "东方海外国际",
+          "eastmoney_secid": "116.00316",
+          "weight": 0.0346,
+          "shares_10k": 202.8,
+          "market_value_10k": 24907.56
+        },
+        {
+          "rank": 2,
+          "stock_code": "01088",
+          "stock_name": "中国神华",
+          "eastmoney_secid": "116.01088",
+          "weight": 0.0287,
+          "shares_10k": 505.85,
+          "market_value_10k": 20599.05
+        },
+        {
+          "rank": 3,
+          "stock_code": "00303",
+          "stock_name": "VTECH HOLDINGS",
+          "eastmoney_secid": "116.00303",
+          "weight": 0.0271,
+          "shares_10k": 372.69,
+          "market_value_10k": 19447.84
+        },
+        {
+          "rank": 4,
+          "stock_code": "00639",
+          "stock_name": "首钢资源",
+          "eastmoney_secid": "116.00639",
+          "weight": 0.026000000000000002,
+          "shares_10k": 7607.83,
+          "market_value_10k": 18674.18
+        },
+        {
+          "rank": 5,
+          "stock_code": "03360",
+          "stock_name": "远东宏信",
+          "eastmoney_secid": "116.03360",
+          "weight": 0.025099999999999997,
+          "shares_10k": 2903.0,
+          "market_value_10k": 18044.96
+        },
+        {
+          "rank": 6,
+          "stock_code": "00288",
+          "stock_name": "万洲国际",
+          "eastmoney_secid": "116.00288",
+          "weight": 0.024399999999999998,
+          "shares_10k": 1939.6,
+          "market_value_10k": 17570.97
+        },
+        {
+          "rank": 7,
+          "stock_code": "03311",
+          "stock_name": "中国建筑国际",
+          "eastmoney_secid": "116.03311",
+          "weight": 0.023700000000000002,
+          "shares_10k": 2315.0,
+          "market_value_10k": 17026.76
+        },
+        {
+          "rank": 8,
+          "stock_code": "00941",
+          "stock_name": "中国移动",
+          "eastmoney_secid": "116.00941",
+          "weight": 0.023399999999999997,
+          "shares_10k": 240.8,
+          "market_value_10k": 16828.43
+        },
+        {
+          "rank": 9,
+          "stock_code": "00371",
+          "stock_name": "北控水务集团",
+          "eastmoney_secid": "116.00371",
+          "weight": 0.0229,
+          "shares_10k": 6878.2,
+          "market_value_10k": 16458.12
+        },
+        {
+          "rank": 10,
+          "stock_code": "02666",
+          "stock_name": "环球医疗",
+          "eastmoney_secid": "116.02666",
+          "weight": 0.022400000000000003,
+          "shares_10k": 3147.25,
+          "market_value_10k": 16089.62
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "021458",
+          "name": "易方达恒生红利低波ETF联接C",
+          "fund_type": "指数型-股票"
+        }
+      ]
+    },
+    {
+      "query": "富国红利精选混合",
+      "candidate_code": "009108",
+      "portfolio_weight": 0.1157,
+      "fund_code": "009108",
+      "fund_name": "富国红利精选混合(QDII)人民币",
+      "fund_type": "QDII-混合偏股",
+      "holdings_source_code": "009108",
+      "holdings_source_name": "富国红利精选混合(QDII)人民币",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "富国红利精选混合(QDII)人民币  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "00941",
+          "stock_name": "中国移动",
+          "eastmoney_secid": "116.00941",
+          "weight": 0.039599999999999996,
+          "shares_10k": 72.5,
+          "market_value_10k": 5066.7
+        },
+        {
+          "rank": 2,
+          "stock_code": "03393",
+          "stock_name": "威胜控股",
+          "eastmoney_secid": "116.03393",
+          "weight": 0.0381,
+          "shares_10k": 196.8,
+          "market_value_10k": 4875.83
+        },
+        {
+          "rank": 3,
+          "stock_code": "00939",
+          "stock_name": "建设银行",
+          "eastmoney_secid": "116.00939",
+          "weight": 0.0362,
+          "shares_10k": 625.5,
+          "market_value_10k": 4633.67
+        },
+        {
+          "rank": 4,
+          "stock_code": "00883",
+          "stock_name": "中国海洋石油",
+          "eastmoney_secid": "116.00883",
+          "weight": 0.034300000000000004,
+          "shares_10k": 177.5,
+          "market_value_10k": 4388.26
+        },
+        {
+          "rank": 5,
+          "stock_code": "01398",
+          "stock_name": "工商银行",
+          "eastmoney_secid": "116.01398",
+          "weight": 0.0339,
+          "shares_10k": 715.1,
+          "market_value_10k": 4331.39
+        },
+        {
+          "rank": 6,
+          "stock_code": "01171",
+          "stock_name": "兖矿能源",
+          "eastmoney_secid": "116.01171",
+          "weight": 0.030899999999999997,
+          "shares_10k": 306.8,
+          "market_value_10k": 3946.85
+        },
+        {
+          "rank": 7,
+          "stock_code": "02888",
+          "stock_name": "渣打集团",
+          "eastmoney_secid": "116.02888",
+          "weight": 0.024700000000000003,
+          "shares_10k": 22.4,
+          "market_value_10k": 3164.49
+        },
+        {
+          "rank": 8,
+          "stock_code": "02259",
+          "stock_name": "紫金黄金国际",
+          "eastmoney_secid": "116.02259",
+          "weight": 0.024,
+          "shares_10k": 20.0,
+          "market_value_10k": 3074.43
+        },
+        {
+          "rank": 9,
+          "stock_code": "00857",
+          "stock_name": "中国石油股份",
+          "eastmoney_secid": "116.00857",
+          "weight": 0.0213,
+          "shares_10k": 286.8,
+          "market_value_10k": 2722.22
+        },
+        {
+          "rank": 10,
+          "stock_code": "02245",
+          "stock_name": "力勤资源",
+          "eastmoney_secid": "116.02245",
+          "weight": 0.0207,
+          "shares_10k": 158.48,
+          "market_value_10k": 2653.07
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "009108",
+          "name": "富国红利精选混合(QDII)人民币",
+          "fund_type": "QDII-混合偏股"
+        }
+      ]
+    },
+    {
+      "query": "易方达亚洲精选",
+      "candidate_code": "118001",
+      "portfolio_weight": 0.0886,
+      "fund_code": "118001",
+      "fund_name": "易方达亚洲精选股票",
+      "fund_type": "QDII-普通股票",
+      "holdings_source_code": "118001",
+      "holdings_source_name": "易方达亚洲精选股票",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "易方达亚洲精选股票  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "01179",
+          "stock_name": "华住集团-S",
+          "eastmoney_secid": "116.01179",
+          "weight": 0.0981,
+          "shares_10k": 900.0,
+          "market_value_10k": 31071.01
+        },
+        {
+          "rank": 2,
+          "stock_code": "00883",
+          "stock_name": "中国海洋石油",
+          "eastmoney_secid": "116.00883",
+          "weight": 0.09480000000000001,
+          "shares_10k": 1215.0,
+          "market_value_10k": 30037.96
+        },
+        {
+          "rank": 3,
+          "stock_code": "005930",
+          "stock_name": "三星电子",
+          "eastmoney_secid": null,
+          "weight": 0.09179999999999999,
+          "shares_10k": 38.5,
+          "market_value_10k": 29080.77
+        },
+        {
+          "rank": 4,
+          "stock_code": "00700",
+          "stock_name": "腾讯控股",
+          "eastmoney_secid": "116.00700",
+          "weight": 0.0877,
+          "shares_10k": 65.0,
+          "market_value_10k": 27777.61
+        },
+        {
+          "rank": 5,
+          "stock_code": "GOOGL",
+          "stock_name": "谷歌-A",
+          "eastmoney_secid": "105.GOOGL",
+          "weight": 0.08410000000000001,
+          "shares_10k": 13.4,
+          "market_value_10k": 26662.55
+        },
+        {
+          "rank": 6,
+          "stock_code": "FUTU",
+          "stock_name": "富途控股",
+          "eastmoney_secid": "105.FUTU",
+          "weight": 0.0765,
+          "shares_10k": 25.6,
+          "market_value_10k": 24225.21
+        },
+        {
+          "rank": 7,
+          "stock_code": "000660",
+          "stock_name": "SK海力士",
+          "eastmoney_secid": null,
+          "weight": 0.0759,
+          "shares_10k": 6.6,
+          "market_value_10k": 24061.7
+        },
+        {
+          "rank": 8,
+          "stock_code": "09988",
+          "stock_name": "阿里巴巴-W",
+          "eastmoney_secid": "116.09988",
+          "weight": 0.0713,
+          "shares_10k": 215.0,
+          "market_value_10k": 22590.28
+        },
+        {
+          "rank": 9,
+          "stock_code": "TSM",
+          "stock_name": "台积电",
+          "eastmoney_secid": "106.TSM",
+          "weight": 0.0679,
+          "shares_10k": 9.2,
+          "market_value_10k": 21513.38
+        },
+        {
+          "rank": 10,
+          "stock_code": "ASML",
+          "stock_name": "阿斯麦",
+          "eastmoney_secid": "105.ASML",
+          "weight": 0.0519,
+          "shares_10k": 1.8,
+          "market_value_10k": 16450.83
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "118001",
+          "name": "易方达亚洲精选股票",
+          "fund_type": "QDII-普通股票"
+        }
+      ]
+    },
+    {
+      "query": "华夏全球股票QDII",
+      "candidate_code": "000041",
+      "portfolio_weight": 0.05,
+      "fund_code": "000041",
+      "fund_name": "华夏全球股票(QDII)(人民币)",
+      "fund_type": "QDII-普通股票",
+      "holdings_source_code": "000041",
+      "holdings_source_name": "华夏全球股票(QDII)(人民币)",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "华夏全球股票(QDII)(人民币)  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "NVDA",
+          "stock_name": "英伟达",
+          "eastmoney_secid": "105.NVDA",
+          "weight": 0.0334,
+          "shares_10k": 7.11,
+          "market_value_10k": 8581.76
+        },
+        {
+          "rank": 2,
+          "stock_code": "AMZN",
+          "stock_name": "亚马逊",
+          "eastmoney_secid": "105.AMZN",
+          "weight": 0.029900000000000003,
+          "shares_10k": 5.33,
+          "market_value_10k": 7685.4
+        },
+        {
+          "rank": 3,
+          "stock_code": "GOOGL",
+          "stock_name": "谷歌-A",
+          "eastmoney_secid": "105.GOOGL",
+          "weight": 0.0294,
+          "shares_10k": 3.8,
+          "market_value_10k": 7561.02
+        },
+        {
+          "rank": 4,
+          "stock_code": "MSFT",
+          "stock_name": "微软",
+          "eastmoney_secid": "105.MSFT",
+          "weight": 0.0276,
+          "shares_10k": 2.77,
+          "market_value_10k": 7087.01
+        },
+        {
+          "rank": 5,
+          "stock_code": "TSM",
+          "stock_name": "台积电",
+          "eastmoney_secid": "106.TSM",
+          "weight": 0.0268,
+          "shares_10k": 2.95,
+          "market_value_10k": 6893.87
+        },
+        {
+          "rank": 6,
+          "stock_code": "AAPL",
+          "stock_name": "苹果",
+          "eastmoney_secid": "105.AAPL",
+          "weight": 0.0223,
+          "shares_10k": 3.26,
+          "market_value_10k": 5723.05
+        },
+        {
+          "rank": 7,
+          "stock_code": "AVGO",
+          "stock_name": "博通",
+          "eastmoney_secid": "105.AVGO",
+          "weight": 0.0217,
+          "shares_10k": 2.6,
+          "market_value_10k": 5563.3
+        },
+        {
+          "rank": 8,
+          "stock_code": "MU",
+          "stock_name": "美光科技",
+          "eastmoney_secid": "105.MU",
+          "weight": 0.0177,
+          "shares_10k": 1.94,
+          "market_value_10k": 4542.05
+        },
+        {
+          "rank": 9,
+          "stock_code": "01398",
+          "stock_name": "工商银行",
+          "eastmoney_secid": "116.01398",
+          "weight": 0.0165,
+          "shares_10k": 698.8,
+          "market_value_10k": 4232.66
+        },
+        {
+          "rank": 10,
+          "stock_code": "LITE",
+          "stock_name": "Lumentum Holdings Inc",
+          "eastmoney_secid": "105.LITE",
+          "weight": 0.015600000000000001,
+          "shares_10k": 0.83,
+          "market_value_10k": 4013.65
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "000041",
+          "name": "华夏全球股票(QDII)(人民币)",
+          "fund_type": "QDII-普通股票"
+        }
+      ]
+    },
+    {
+      "query": "华夏新时代混合(QDII)",
+      "candidate_code": "005534",
+      "portfolio_weight": 0.0466,
+      "fund_code": "005534",
+      "fund_name": "华夏新时代混合人民币(QDII)",
+      "fund_type": "QDII-混合灵活",
+      "holdings_source_code": "005534",
+      "holdings_source_name": "华夏新时代混合人民币(QDII)",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "华夏新时代混合人民币(QDII)  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "300677",
+          "stock_name": "英科医疗",
+          "eastmoney_secid": "0.300677",
+          "weight": 0.0705,
+          "shares_10k": 22.53,
+          "market_value_10k": 1322.1
+        },
+        {
+          "rank": 2,
+          "stock_code": "LITE",
+          "stock_name": "Lumentum Holdings Inc",
+          "eastmoney_secid": "105.LITE",
+          "weight": 0.0535,
+          "shares_10k": 0.21,
+          "market_value_10k": 1002.68
+        },
+        {
+          "rank": 3,
+          "stock_code": "00175",
+          "stock_name": "吉利汽车",
+          "eastmoney_secid": "116.00175",
+          "weight": 0.04769999999999999,
+          "shares_10k": 48.4,
+          "market_value_10k": 894.01
+        },
+        {
+          "rank": 4,
+          "stock_code": "000792",
+          "stock_name": "盐湖股份",
+          "eastmoney_secid": "0.000792",
+          "weight": 0.0472,
+          "shares_10k": 23.89,
+          "market_value_10k": 883.93
+        },
+        {
+          "rank": 5,
+          "stock_code": "03668",
+          "stock_name": "兖煤澳大利亚",
+          "eastmoney_secid": "116.03668",
+          "weight": 0.044500000000000005,
+          "shares_10k": 21.21,
+          "market_value_10k": 834.12
+        },
+        {
+          "rank": 6,
+          "stock_code": "000688",
+          "stock_name": "国城矿业",
+          "eastmoney_secid": "0.000688",
+          "weight": 0.0381,
+          "shares_10k": 18.39,
+          "market_value_10k": 714.82
+        },
+        {
+          "rank": 7,
+          "stock_code": "03858",
+          "stock_name": "佳鑫国际资源",
+          "eastmoney_secid": "116.03858",
+          "weight": 0.0352,
+          "shares_10k": 7.2,
+          "market_value_10k": 660.52
+        },
+        {
+          "rank": 8,
+          "stock_code": "601288",
+          "stock_name": "农业银行",
+          "eastmoney_secid": "1.601288",
+          "weight": 0.0302,
+          "shares_10k": 84.53,
+          "market_value_10k": 566.35
+        },
+        {
+          "rank": 9,
+          "stock_code": "COHR",
+          "stock_name": "Coherent Corp",
+          "eastmoney_secid": "106.COHR",
+          "weight": 0.0282,
+          "shares_10k": 0.32,
+          "market_value_10k": 529.26
+        },
+        {
+          "rank": 10,
+          "stock_code": "001203",
+          "stock_name": "大中矿业",
+          "eastmoney_secid": "0.001203",
+          "weight": 0.0259,
+          "shares_10k": 12.14,
+          "market_value_10k": 484.75
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "005534",
+          "name": "华夏新时代混合人民币(QDII)",
+          "fund_type": "QDII-混合灵活"
+        }
+      ]
+    },
+    {
+      "query": "易方达恒生港股通创新药ETF",
+      "candidate_code": "024329",
+      "portfolio_weight": 0.0443,
+      "fund_code": "024329",
+      "fund_name": "易方达恒生港股通创新药ETF联接发起式C",
+      "fund_type": "指数型-股票",
+      "holdings_source_code": "159316",
+      "holdings_source_name": "港股通创新药ETF易方达",
+      "holdings_source_reason": "mapped_to_underlying_etf",
+      "report_date": "2026-03-31",
+      "report_title": "港股通创新药ETF易方达  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "09926",
+          "stock_name": "康方生物",
+          "eastmoney_secid": "116.09926",
+          "weight": 0.12050000000000001,
+          "shares_10k": 440.8,
+          "market_value_10k": 50674.41
+        },
+        {
+          "rank": 2,
+          "stock_code": "01801",
+          "stock_name": "信达生物",
+          "eastmoney_secid": "116.01801",
+          "weight": 0.0977,
+          "shares_10k": 548.1,
+          "market_value_10k": 41086.92
+        },
+        {
+          "rank": 3,
+          "stock_code": "01093",
+          "stock_name": "石药集团",
+          "eastmoney_secid": "116.01093",
+          "weight": 0.0911,
+          "shares_10k": 4768.0,
+          "market_value_10k": 38310.14
+        },
+        {
+          "rank": 4,
+          "stock_code": "06160",
+          "stock_name": "百济神州",
+          "eastmoney_secid": "116.06160",
+          "weight": 0.0888,
+          "shares_10k": 246.42,
+          "market_value_10k": 37336.13
+        },
+        {
+          "rank": 5,
+          "stock_code": "01177",
+          "stock_name": "中国生物制药",
+          "eastmoney_secid": "116.01177",
+          "weight": 0.08,
+          "shares_10k": 6467.6,
+          "market_value_10k": 33635.24
+        },
+        {
+          "rank": 6,
+          "stock_code": "03692",
+          "stock_name": "翰森制药",
+          "eastmoney_secid": "116.03692",
+          "weight": 0.0707,
+          "shares_10k": 948.8,
+          "market_value_10k": 29723.12
+        },
+        {
+          "rank": 7,
+          "stock_code": "01530",
+          "stock_name": "三生制药",
+          "eastmoney_secid": "116.01530",
+          "weight": 0.0605,
+          "shares_10k": 1272.65,
+          "market_value_10k": 25440.26
+        },
+        {
+          "rank": 8,
+          "stock_code": "06990",
+          "stock_name": "科伦博泰生物",
+          "eastmoney_secid": "116.06990",
+          "weight": 0.0395,
+          "shares_10k": 40.89,
+          "market_value_10k": 16607.76
+        },
+        {
+          "rank": 9,
+          "stock_code": "09606",
+          "stock_name": "映恩生物-B",
+          "eastmoney_secid": "116.09606",
+          "weight": 0.0279,
+          "shares_10k": 45.04,
+          "market_value_10k": 11731.58
+        },
+        {
+          "rank": 10,
+          "stock_code": "00867",
+          "stock_name": "康哲药业",
+          "eastmoney_secid": "116.00867",
+          "weight": 0.023700000000000002,
+          "shares_10k": 842.5,
+          "market_value_10k": 9953.19
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "024329",
+          "name": "易方达恒生港股通创新药ETF联接发起式C",
+          "fund_type": "指数型-股票"
+        }
+      ]
+    },
+    {
+      "query": "富国全球消费精选混合QDII人民币",
+      "candidate_code": "022170",
+      "portfolio_weight": 0.0268,
+      "fund_code": "022170",
+      "fund_name": "富国全球消费精选混合(QDII)人民币E",
+      "fund_type": "QDII-混合偏股",
+      "holdings_source_code": "022170",
+      "holdings_source_name": "富国全球消费精选混合(QDII)人民币E",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "富国全球消费精选混合(QDII)人民币E  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "BABA",
+          "stock_name": "阿里巴巴",
+          "eastmoney_secid": "106.BABA",
+          "weight": 0.052199999999999996,
+          "shares_10k": 10.19,
+          "market_value_10k": 8847.24
+        },
+        {
+          "rank": 2,
+          "stock_code": "02259",
+          "stock_name": "紫金黄金国际",
+          "eastmoney_secid": "116.02259",
+          "weight": 0.048,
+          "shares_10k": 52.88,
+          "market_value_10k": 8128.8
+        },
+        {
+          "rank": 3,
+          "stock_code": "00700",
+          "stock_name": "腾讯控股",
+          "eastmoney_secid": "116.00700",
+          "weight": 0.0421,
+          "shares_10k": 16.69,
+          "market_value_10k": 7130.81
+        },
+        {
+          "rank": 4,
+          "stock_code": "01364",
+          "stock_name": "古茗",
+          "eastmoney_secid": "116.01364",
+          "weight": 0.0382,
+          "shares_10k": 268.2,
+          "market_value_10k": 6464.84
+        },
+        {
+          "rank": 5,
+          "stock_code": "GOOGL",
+          "stock_name": "谷歌-A",
+          "eastmoney_secid": "105.GOOGL",
+          "weight": 0.0358,
+          "shares_10k": 3.05,
+          "market_value_10k": 6068.72
+        },
+        {
+          "rank": 6,
+          "stock_code": "600233",
+          "stock_name": "圆通速递",
+          "eastmoney_secid": "1.600233",
+          "weight": 0.033,
+          "shares_10k": 277.59,
+          "market_value_10k": 5593.44
+        },
+        {
+          "rank": 7,
+          "stock_code": "01768",
+          "stock_name": "鸣鸣很忙",
+          "eastmoney_secid": "116.01768",
+          "weight": 0.0277,
+          "shares_10k": 15.07,
+          "market_value_10k": 4686.39
+        },
+        {
+          "rank": 8,
+          "stock_code": "600519",
+          "stock_name": "贵州茅台",
+          "eastmoney_secid": "1.600519",
+          "weight": 0.0274,
+          "shares_10k": 3.2,
+          "market_value_10k": 4640.0
+        },
+        {
+          "rank": 9,
+          "stock_code": "02057",
+          "stock_name": "中通快递-W",
+          "eastmoney_secid": "116.02057",
+          "weight": 0.0254,
+          "shares_10k": 25.84,
+          "market_value_10k": 4299.88
+        },
+        {
+          "rank": 10,
+          "stock_code": "300750",
+          "stock_name": "宁德时代",
+          "eastmoney_secid": "0.300750",
+          "weight": 0.023700000000000002,
+          "shares_10k": 10.0,
+          "market_value_10k": 4017.0
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "022170",
+          "name": "富国全球消费精选混合(QDII)人民币E",
+          "fund_type": "QDII-混合偏股"
+        }
+      ]
+    },
+    {
+      "query": "富国全球科技互联网",
+      "candidate_code": "100055",
+      "portfolio_weight": 0.005,
+      "fund_code": "100055",
+      "fund_name": "富国全球科技互联网股票(QDII)A",
+      "fund_type": "QDII-普通股票",
+      "holdings_source_code": "100055",
+      "holdings_source_name": "富国全球科技互联网股票(QDII)A",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "富国全球科技互联网股票(QDII)A  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "TSM",
+          "stock_name": "台积电",
+          "eastmoney_secid": "106.TSM",
+          "weight": 0.10060000000000001,
+          "shares_10k": 9.0,
+          "market_value_10k": 21045.7
+        },
+        {
+          "rank": 2,
+          "stock_code": "NVDA",
+          "stock_name": "英伟达",
+          "eastmoney_secid": "105.NVDA",
+          "weight": 0.098,
+          "shares_10k": 17.0,
+          "market_value_10k": 20514.64
+        },
+        {
+          "rank": 3,
+          "stock_code": "GOOGL",
+          "stock_name": "谷歌-A",
+          "eastmoney_secid": "105.GOOGL",
+          "weight": 0.08560000000000001,
+          "shares_10k": 9.0,
+          "market_value_10k": 17907.68
+        },
+        {
+          "rank": 4,
+          "stock_code": "09899",
+          "stock_name": "网易云音乐",
+          "eastmoney_secid": "116.09899",
+          "weight": 0.0817,
+          "shares_10k": 150.0,
+          "market_value_10k": 17085.08
+        },
+        {
+          "rank": 5,
+          "stock_code": "AMD",
+          "stock_name": "超威半导体",
+          "eastmoney_secid": "105.AMD",
+          "weight": 0.07400000000000001,
+          "shares_10k": 11.0,
+          "market_value_10k": 15483.75
+        },
+        {
+          "rank": 6,
+          "stock_code": "00522",
+          "stock_name": "ASMPT",
+          "eastmoney_secid": "116.00522",
+          "weight": 0.0629,
+          "shares_10k": 150.0,
+          "market_value_10k": 13151.54
+        },
+        {
+          "rank": 7,
+          "stock_code": "000660",
+          "stock_name": "SK海力士",
+          "eastmoney_secid": null,
+          "weight": 0.041100000000000005,
+          "shares_10k": 2.35,
+          "market_value_10k": 8598.86
+        },
+        {
+          "rank": 8,
+          "stock_code": "INTC",
+          "stock_name": "英特尔",
+          "eastmoney_secid": "105.INTC",
+          "weight": 0.0366,
+          "shares_10k": 25.1,
+          "market_value_10k": 7664.36
+        },
+        {
+          "rank": 9,
+          "stock_code": "ASML",
+          "stock_name": "阿斯麦",
+          "eastmoney_secid": "105.ASML",
+          "weight": 0.0358,
+          "shares_10k": 0.82,
+          "market_value_10k": 7494.27
+        },
+        {
+          "rank": 10,
+          "stock_code": "005930",
+          "stock_name": "三星电子",
+          "eastmoney_secid": null,
+          "weight": 0.0333,
+          "shares_10k": 9.2,
+          "market_value_10k": 6974.67
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "100055",
+          "name": "富国全球科技互联网股票(QDII)A",
+          "fund_type": "QDII-普通股票"
+        }
+      ]
+    },
+    {
+      "query": "创金合信全球芯片产业股票(QDII)",
+      "candidate_code": "017654",
+      "portfolio_weight": 0.0025,
+      "fund_code": "017654",
+      "fund_name": "创金合信全球芯片产业股票发起(QDII)C",
+      "fund_type": "QDII-普通股票",
+      "holdings_source_code": "017654",
+      "holdings_source_name": "创金合信全球芯片产业股票发起(QDII)C",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "创金合信全球芯片产业股票发起(QDII...  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "00981",
+          "stock_name": "中芯国际",
+          "eastmoney_secid": "116.00981",
+          "weight": 0.0668,
+          "shares_10k": 42.0,
+          "market_value_10k": 1880.15
+        },
+        {
+          "rank": 2,
+          "stock_code": "01347",
+          "stock_name": "华虹半导体",
+          "eastmoney_secid": "116.01347",
+          "weight": 0.0487,
+          "shares_10k": 20.0,
+          "market_value_10k": 1371.22
+        },
+        {
+          "rank": 3,
+          "stock_code": "ASML",
+          "stock_name": "阿斯麦",
+          "eastmoney_secid": "105.ASML",
+          "weight": 0.0487,
+          "shares_10k": 0.15,
+          "market_value_10k": 1370.9
+        },
+        {
+          "rank": 4,
+          "stock_code": "TXN",
+          "stock_name": "德州仪器",
+          "eastmoney_secid": "105.TXN",
+          "weight": 0.0444,
+          "shares_10k": 0.93,
+          "market_value_10k": 1249.3
+        },
+        {
+          "rank": 5,
+          "stock_code": "GOOG",
+          "stock_name": "谷歌-C",
+          "eastmoney_secid": "105.GOOG",
+          "weight": 0.0438,
+          "shares_10k": 0.62,
+          "market_value_10k": 1233.64
+        },
+        {
+          "rank": 6,
+          "stock_code": "TSM",
+          "stock_name": "台积电",
+          "eastmoney_secid": "106.TSM",
+          "weight": 0.0407,
+          "shares_10k": 0.49,
+          "market_value_10k": 1145.82
+        },
+        {
+          "rank": 7,
+          "stock_code": "AMAT",
+          "stock_name": "应用材料",
+          "eastmoney_secid": "105.AMAT",
+          "weight": 0.0403,
+          "shares_10k": 0.48,
+          "market_value_10k": 1135.19
+        },
+        {
+          "rank": 8,
+          "stock_code": "09988",
+          "stock_name": "阿里巴巴-W",
+          "eastmoney_secid": "116.09988",
+          "weight": 0.0373,
+          "shares_10k": 10.0,
+          "market_value_10k": 1050.71
+        },
+        {
+          "rank": 9,
+          "stock_code": "LITE",
+          "stock_name": "Lumentum Holdings Inc",
+          "eastmoney_secid": "105.LITE",
+          "weight": 0.0345,
+          "shares_10k": 0.2,
+          "market_value_10k": 972.54
+        },
+        {
+          "rank": 10,
+          "stock_code": "LRCX",
+          "stock_name": "拉姆研究",
+          "eastmoney_secid": "105.LRCX",
+          "weight": 0.0263,
+          "shares_10k": 0.5,
+          "market_value_10k": 739.2
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "017654",
+          "name": "创金合信全球芯片产业股票发起(QDII)C",
+          "fund_type": "QDII-普通股票"
+        }
+      ]
+    },
+    {
+      "query": "天弘中证中美互联网QDII",
+      "candidate_code": "009226",
+      "portfolio_weight": 0.0005,
+      "fund_code": "009226",
+      "fund_name": "天弘中证中美互联网(QDII)C",
+      "fund_type": "指数型-海外股票",
+      "holdings_source_code": "009226",
+      "holdings_source_name": "天弘中证中美互联网(QDII)C",
+      "holdings_source_reason": "fund_itself",
+      "report_date": "2026-03-31",
+      "report_title": "天弘中证中美互联网(QDII)C  2026年1季度股票投资明细",
+      "top_holdings": [
+        {
+          "rank": 1,
+          "stock_code": "AMZN",
+          "stock_name": "亚马逊",
+          "eastmoney_secid": "105.AMZN",
+          "weight": 0.10300000000000001,
+          "shares_10k": 2.88,
+          "market_value_10k": 4145.33
+        },
+        {
+          "rank": 2,
+          "stock_code": "META",
+          "stock_name": "Meta Platforms Inc-A",
+          "eastmoney_secid": "105.META",
+          "weight": 0.09630000000000001,
+          "shares_10k": 0.98,
+          "market_value_10k": 3874.47
+        },
+        {
+          "rank": 3,
+          "stock_code": "00700",
+          "stock_name": "腾讯控股",
+          "eastmoney_secid": "116.00700",
+          "weight": 0.0891,
+          "shares_10k": 8.39,
+          "market_value_10k": 3585.45
+        },
+        {
+          "rank": 4,
+          "stock_code": "09988",
+          "stock_name": "阿里巴巴-W",
+          "eastmoney_secid": "116.09988",
+          "weight": 0.0864,
+          "shares_10k": 33.11,
+          "market_value_10k": 3478.9
+        },
+        {
+          "rank": 5,
+          "stock_code": "NFLX",
+          "stock_name": "奈飞",
+          "eastmoney_secid": "105.NFLX",
+          "weight": 0.0863,
+          "shares_10k": 5.22,
+          "market_value_10k": 3472.87
+        },
+        {
+          "rank": 6,
+          "stock_code": "PDD",
+          "stock_name": "拼多多",
+          "eastmoney_secid": "105.PDD",
+          "weight": 0.058600000000000006,
+          "shares_10k": 3.33,
+          "market_value_10k": 2356.94
+        },
+        {
+          "rank": 7,
+          "stock_code": "GOOGL",
+          "stock_name": "谷歌-A",
+          "eastmoney_secid": "105.GOOGL",
+          "weight": 0.0567,
+          "shares_10k": 1.15,
+          "market_value_10k": 2282.23
+        },
+        {
+          "rank": 8,
+          "stock_code": "01810",
+          "stock_name": "小米集团-W",
+          "eastmoney_secid": "116.01810",
+          "weight": 0.049699999999999994,
+          "shares_10k": 71.36,
+          "market_value_10k": 2001.11
+        },
+        {
+          "rank": 9,
+          "stock_code": "GOOG",
+          "stock_name": "谷歌-C",
+          "eastmoney_secid": "105.GOOG",
+          "weight": 0.045899999999999996,
+          "shares_10k": 0.93,
+          "market_value_10k": 1848.14
+        },
+        {
+          "rank": 10,
+          "stock_code": "03690",
+          "stock_name": "美团-W",
+          "eastmoney_secid": "116.03690",
+          "weight": 0.0435,
+          "shares_10k": 23.91,
+          "market_value_10k": 1751.26
+        }
+      ],
+      "alternatives": [
+        {
+          "code": "009226",
+          "name": "天弘中证中美互联网(QDII)C",
+          "fund_type": "指数型-海外股票"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "query": "易方达沪深300ETF连接",
+      "candidate_code": "007339",
+      "portfolio_weight": 0.1967,
+      "matched_code": "007339",
+      "matched_name": "易方达沪深300ETF联接C",
+      "fund_type": "指数型-股票",
+      "reason": "fund_code in skip list: 007339",
+      "alternatives": [
+        {
+          "code": "007339",
+          "name": "易方达沪深300ETF联接C",
+          "fund_type": "指数型-股票"
+        }
+      ]
+    },
+    {
+      "query": "易方达科创版50ETF连接",
+      "candidate_code": "011608",
+      "portfolio_weight": 0.0832,
+      "matched_code": "011608",
+      "matched_name": "易方达上证科创50联接A",
+      "fund_type": "指数型-股票",
+      "reason": "fund_code in skip list: 011608",
+      "alternatives": [
+        {
+          "code": "011608",
+          "name": "易方达上证科创50联接A",
+          "fund_type": "指数型-股票"
+        }
+      ]
+    },
+    {
+      "query": "易方达恒生科技ETF连接QDII-A",
+      "candidate_code": "013308",
+      "portfolio_weight": 0.060700000000000004,
+      "matched_code": "013308",
+      "matched_name": "易方达恒生科技ETF联接(QDII)A",
+      "fund_type": "指数型-海外股票",
+      "reason": "fund_code in skip list: 013308",
+      "alternatives": [
+        {
+          "code": "013308",
+          "name": "易方达恒生科技ETF联接(QDII)A",
+          "fund_type": "指数型-海外股票"
+        }
+      ]
+    },
+    {
+      "query": "华安黄金ETF连接I",
+      "candidate_code": "022653",
+      "portfolio_weight": 0.042199999999999994,
+      "matched_code": "022653",
+      "matched_name": "华安黄金ETF联接I",
+      "fund_type": "指数型-其他",
+      "reason": "fund_code in skip list: 022653",
+      "alternatives": [
+        {
+          "code": "022653",
+          "name": "华安黄金ETF联接I",
+          "fund_type": "指数型-其他"
+        }
+      ]
+    }
+  ],
+  "unmatched": []
+}

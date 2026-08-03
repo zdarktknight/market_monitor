@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="30">
+  <title>大盘组合监控</title>
+  <link rel="stylesheet" href="/static/monitor.css">
+  <script defer src="/static/monitor.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>大盘组合监控</h1>
+      <div class="label">每 $interval 秒刷新行情，页面每 30 秒更新显示</div>
+    </header>
+    $error_html
+    <section class="summary">
+      <div class="metric">
+        <div class="label">组合涨跌</div>
+        <div class="value $total_class">$total_return</div>
+      </div>
+      <div class="metric">
+        <div class="label">最后刷新</div>
+        <div class="small-value">$updated_at</div>
+      </div>
+      <div class="metric">
+        <div class="label">$status_text</div>
+        <div class="small-value">
+          <span id="countdown" data-next-refresh-at="$next_refresh_value">--</span>
+        </div>
+      </div>
+    </section>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>指数</th>
+            <th class="num">昨收</th>
+            <th class="num">当前</th>
+            <th class="num">权重</th>
+            <th class="num">计算涨跌</th>
+            <th class="num">实时涨跌</th>
+            <th class="num">贡献</th>
+            <th>10日走势</th>
+            <th>来源</th>
+            <th>代码</th>
+          </tr>
+        </thead>
+        <tbody>
+$row_html
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
