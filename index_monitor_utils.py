@@ -175,6 +175,15 @@ def refresh_loop(state, weights, sources, interval, index_sources=None):
             "open",
             update_history=False,
         )
+        next_refresh_at = state["next_refresh_at"]
+        next_refresh = datetime.fromtimestamp(next_refresh_at)
+        if next_refresh.date() != started_at.date():
+            market_close = datetime.combine(started_at.date(), MARKET_CLOSE_TIME)
+            wake_after_close = market_close + timedelta(seconds=1)
+            sleep_seconds = max(1, (wake_after_close - datetime.now()).total_seconds())
+            time.sleep(sleep_seconds)
+            continue
+
         sleep_seconds = max(1, state["next_refresh_at"] - time.time())
         time.sleep(sleep_seconds)
 
@@ -203,8 +212,8 @@ def format_close(value):
     return f"{value:.2f}"
 
 
-def render_line_svg(history):
-    """根据最近收盘价历史，渲染表格中的 10 日走势小折线图。"""
+def render_line_svg(history, line_return=None):
+    """根据最近收盘价历史渲染小折线图，颜色优先使用当前实时涨跌。"""
 
     if not history:
         return '<span class="muted">N/A</span>'
@@ -234,9 +243,11 @@ def render_line_svg(history):
         f"{'M' if index == 0 else 'L'} {x:.1f} {y:.1f}"
         for index, (x, y, _) in enumerate(points)
     )
-    start_close = history[0]["close"]
-    end_close = history[-1]["close"]
-    css_class = "line-up" if end_close >= start_close else "line-down"
+    if line_return is None:
+        start_close = history[0]["close"]
+        end_close = history[-1]["close"]
+        line_return = end_close / start_close - 1 if start_close else 0
+    css_class = "line-up" if line_return >= 0 else "line-down"
     items = [f'<path class="{css_class}" d="{path}" />']
     for x, y, row in points:
         title = html.escape(f"{row['date']} 收:{row['close']:.2f}")
@@ -267,7 +278,7 @@ def render_monitor_row(row):
           <td class="num {'up' if row['return'] >= 0 else 'down'}">{format_percent(row['return'])}</td>
           <td class="num {'up' if row['realtime_return'] >= 0 else 'down'}">{format_percent(row['realtime_return'])}</td>
           <td class="num {'up' if row['contribution'] >= 0 else 'down'}">{format_percent(row['contribution'])}</td>
-          <td>{render_line_svg(row.get('history') or [])}</td>
+          <td>{render_line_svg(row.get('history') or [], row.get('realtime_return'))}</td>
           <td>{html.escape(row['source'])}</td>
           <td>{html.escape(row['symbol'])}</td>
         </tr>

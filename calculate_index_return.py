@@ -830,7 +830,15 @@ def should_refresh_recent_close_history(cache_item, quote_date, limit=RECENT_CLO
         latest_day = _parse_date_value(rows[-1]["date"])
     except (TypeError, ValueError, KeyError):
         return False
-    return latest_day < quote_day and (quote_day - latest_day).days > 3
+    if latest_day >= quote_day:
+        return False
+    try:
+        updated_day = _parse_date_value(cache_item.get("updated_at"))
+    except (TypeError, ValueError):
+        updated_day = None
+    if updated_day and updated_day >= quote_day:
+        return False
+    return True
 
 
 def fetch_auto_close_maps(index_sources, sources):
