@@ -102,6 +102,13 @@ A 股证券代码自动推导规则：
 
 可以同时配置 `code` 或 `sources` 和 `fallback`。monitor 会优先使用直接行情，直接行情失败时再用 `fund_holdings.json` 中对应基金的前十持仓估算涨跌。
 
+估算基金在页面上的展示口径：
+
+- `昨收`: 使用 `fund_nav_cache.json` 中最近一个已公布的基金单位净值。
+- `当前`: 使用最近已公布净值乘以前十持仓估算涨跌得到的估算净值。
+- `计算涨跌` 和 `实时涨跌`: 使用前十持仓估算的当日涨跌。
+- `10日走势`: 使用东方财富基金历史净值，并缓存到 `fund_nav_cache.json`。净值公布后，后续刷新会补充缓存。
+
 `top_holdings` fallback 字段说明：
 
 - `type`: 固定写 `top_holdings`。
@@ -140,7 +147,7 @@ GET /api/snapshot
 
 返回内容包含：
 
-- `snapshot.total_return`: 组合整体涨跌。
+- `snapshot.total_return`: 组合整体涨跌，按各条目贡献直接相加，不对未配置的现金或资产做归一化。
 - `snapshot.rows`: 每个指数、ETF、个股或估算条目的价格、权重、涨跌、贡献、行情源和历史走势。
 - `error`: 最近一次刷新错误。
 - `next_refresh_at`: 下一次刷新时间戳。
@@ -155,10 +162,11 @@ GET /api/snapshot
 - `templates/index.html`: 页面 HTML 模板。
 - `static/monitor.css`: 页面样式。
 - `static/monitor.js`: 倒计时脚本。
-- `monitor_items.default.json`: 当前默认使用的 6 项监控配置。
+- `monitor_items.default.json`: 当前默认监控配置，包含可直接查询的指数/ETF/个股，以及用前十持仓估算的基金。
 - `monitor_items.example.json`: 自定义 monitor 综合示例，包含指数、ETF 和个股。
 - `monitor_items.fallback.example.json`: 包含前十持仓估算 fallback 的配置示例。
 - `index_recent_closes_cache.json`: 最近收盘价缓存。
+- `fund_nav_cache.json`: 基金历史净值缓存，供估算基金展示昨收和 10 日走势。
 
 ## 注意事项
 

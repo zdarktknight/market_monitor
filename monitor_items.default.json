@@ -60,6 +60,78 @@
       "kind": "stock",
       "code": "688825",
       "weight": 0
+    },
+    {
+      "name": "富国红利精选混合(QDII)人民币",
+      "kind": "fund",
+      "weight": 0.1157,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "009108"
+      }
+    },
+    {
+      "name": "易方达亚洲精选股票",
+      "kind": "fund",
+      "weight": 0.0886,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "118001"
+      }
+    },
+    {
+      "name": "华夏全球股票(QDII)(人民币)",
+      "kind": "fund",
+      "weight": 0.05,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "000041"
+      }
+    },
+    {
+      "name": "华夏新时代混合人民币(QDII)",
+      "kind": "fund",
+      "weight": 0.0466,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "005534"
+      }
+    },
+    {
+      "name": "富国全球消费精选混合(QDII)人民币E",
+      "kind": "fund",
+      "weight": 0.0268,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "022170"
+      }
+    },
+    {
+      "name": "富国全球科技互联网股票(QDII)A",
+      "kind": "fund",
+      "weight": 0.005,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "100055"
+      }
+    },
+    {
+      "name": "创金合信全球芯片产业股票发起(QDII)C",
+      "kind": "fund",
+      "weight": 0.0025,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "017654"
+      }
+    },
+    {
+      "name": "天弘中证中美互联网(QDII)C",
+      "kind": "fund",
+      "weight": 0.0005,
+      "fallback": {
+        "type": "top_holdings",
+        "fund_code": "009226"
+      }
     }
   ]
 }

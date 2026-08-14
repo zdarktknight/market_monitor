@@ -269,8 +269,9 @@ def render_line_svg(history, line_return=None):
 def render_monitor_row(row):
     """把一条行情快照数据渲染成表格中的一行 HTML。"""
 
+    row_class = "direct-row" if row.get("category") == "direct" else "estimated-row"
     return f"""
-        <tr>
+        <tr class="{row_class}">
           <td>{html.escape(row['name'])}</td>
           <td class="num">{format_close(row['yesterday_close'])}</td>
           <td class="num">{format_close(row['today_close'])}</td>
@@ -304,8 +305,13 @@ def render_monitor_page(state, interval):
 
     updated_at = snapshot.get("updated_at", "N/A") if snapshot else "N/A"
     total_return = snapshot.get("total_return", 0.0) if snapshot else 0.0
+    summary = snapshot.get("summary", {}) if snapshot else {}
+    direct_return = summary.get("direct_return", 0.0)
+    estimated_return = summary.get("estimated_return", 0.0)
     rows = snapshot.get("rows", []) if snapshot else []
     total_class = "up" if total_return >= 0 else "down"
+    direct_class = "up" if direct_return >= 0 else "down"
+    estimated_class = "up" if estimated_return >= 0 else "down"
     status_text = "开盘" if market_status == "open" else "休市，等待下次开盘"
     row_html = "\n".join(render_monitor_row(row) for row in rows)
     next_refresh_value = f"{next_refresh_at:.3f}" if next_refresh_at else "0"
@@ -315,6 +321,12 @@ def render_monitor_page(state, interval):
         error_html=render_error(error),
         total_class=total_class,
         total_return=format_percent(total_return),
+        direct_class=direct_class,
+        direct_return=format_percent(direct_return),
+        direct_weight=format_percent(summary.get("direct_weight", 0.0)),
+        estimated_class=estimated_class,
+        estimated_return=format_percent(estimated_return),
+        estimated_weight=format_percent(summary.get("estimated_weight", 0.0)),
         updated_at=html.escape(updated_at),
         status_text=html.escape(status_text),
         next_refresh_value=next_refresh_value,

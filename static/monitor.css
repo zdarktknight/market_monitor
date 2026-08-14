@@ -43,7 +43,7 @@ h1 {
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -114,6 +114,14 @@ td {
 
 tr:last-child td {
   border-bottom: 0;
+}
+
+.direct-row td {
+  background: #f4f6f8;
+}
+
+.estimated-row td {
+  background: var(--panel);
 }
 
 .num {

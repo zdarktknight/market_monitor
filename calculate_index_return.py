@@ -95,6 +95,7 @@ RECENT_CLOSE_LIMIT = 10
 RECENT_CLOSE_CACHE_PATH = Path(__file__).resolve().with_name(
     "index_recent_closes_cache.json"
 )
+FUND_NAV_CACHE_PATH = Path(__file__).resolve().with_name("fund_nav_cache.json")
 
 SKIPPED_FUND_RETURN_SOURCES = {
     "007339": {
@@ -841,6 +842,88 @@ def should_refresh_recent_close_history(cache_item, quote_date, limit=RECENT_CLO
     return True
 
 
+def load_fund_nav_cache(path=FUND_NAV_CACHE_PATH):
+    if not path.exists():
+        return {"version": 1, "items": {}}
+    try:
+        with path.open(encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        logger.warning("fund nav cache load failed path=%s error=%s", path, e)
+        return {"version": 1, "items": {}}
+    if not isinstance(cache, dict):
+        return {"version": 1, "items": {}}
+    cache.setdefault("version", 1)
+    if not isinstance(cache.get("items"), dict):
+        cache["items"] = {}
+    return cache
+
+
+def save_fund_nav_cache(cache, path=FUND_NAV_CACHE_PATH):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f"{path.name}.tmp")
+    with tmp_path.open("w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+    tmp_path.replace(path)
+
+
+def should_refresh_fund_nav_history(cache_item, today=None, limit=RECENT_CLOSE_LIMIT, force=False):
+    if force:
+        return True
+    rows = normalize_recent_close_rows(cache_item.get("rows") or [], limit=limit)
+    if len(rows) < limit:
+        return True
+    today = today or date.today()
+    try:
+        latest_day = _parse_date_value(rows[-1]["date"])
+    except (TypeError, ValueError, KeyError):
+        return True
+    try:
+        updated_day = _parse_date_value(cache_item.get("updated_at"))
+    except (TypeError, ValueError):
+        updated_day = None
+    return latest_day < today and (updated_day is None or updated_day < today)
+
+
+def fetch_fund_nav_history(fund_code, limit=RECENT_CLOSE_LIMIT):
+    rows = fetch_fund_net_value_rows(fund_code)
+    return normalize_recent_close_rows(rows, limit=limit)
+
+
+def get_cached_fund_nav_history(
+    fund_code,
+    fund_nav_cache_items,
+    update_history=False,
+    limit=RECENT_CLOSE_LIMIT,
+):
+    cache_item = fund_nav_cache_items.get(fund_code) or {}
+    history = normalize_recent_close_rows(cache_item.get("rows") or [], limit=limit)
+    if not should_refresh_fund_nav_history(
+        cache_item,
+        limit=limit,
+        force=update_history,
+    ):
+        return history, None
+
+    fetched_history = fetch_fund_nav_history(fund_code, limit=limit)
+    history = merge_recent_close_rows(history, fetched_history, limit=limit)
+    cache_changed = (
+        cache_item.get("source") != "eastmoney_fund_nav"
+        or cache_item.get("symbol") != fund_code
+        or normalize_recent_close_rows(cache_item.get("rows") or [], limit=limit)
+        != history
+    )
+    if not cache_changed:
+        return history, None
+    return history, {
+        "source": "eastmoney_fund_nav",
+        "symbol": fund_code,
+        "updated_at": datetime.now().isoformat(timespec="seconds"),
+        "rows": history,
+    }
+
+
 def fetch_auto_close_maps(index_sources, sources):
     yesterday_close = {}
     today_close = {}
@@ -1410,6 +1493,8 @@ def build_top_holdings_monitor_row(
     sources,
     quote_cache,
     secid_cache,
+    fund_nav_cache_items,
+    update_history=False,
 ):
     fund = find_fund_for_top_holdings_fallback(fallback_config)
     estimated_return, holding_results = calc_holdings_estimated_return(
@@ -1418,15 +1503,36 @@ def build_top_holdings_monitor_row(
         quote_cache,
         secid_cache,
     )
-    synthetic_previous_close = 1.0
+    fund_code = str(fallback_config.get("fund_code") or fund.get("fund_code") or "")
+    nav_history = []
+    nav_cache_item = None
+    nav_error = ""
+    if fund_code:
+        try:
+            nav_history, nav_cache_item = get_cached_fund_nav_history(
+                fund_code,
+                fund_nav_cache_items,
+                update_history=update_history,
+            )
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            nav_error = str(e)
+            logger.warning(
+                "%s fund nav history failed fund_code=%s error=%s",
+                name,
+                fund_code,
+                e,
+            )
+
+    latest_nav = nav_history[-1] if nav_history else None
+    synthetic_previous_close = latest_nav["close"] if latest_nav else 1.0
     synthetic_current_close = synthetic_previous_close * (1 + estimated_return)
     contribution = weight * estimated_return
-    fund_code = str(fallback_config.get("fund_code") or fund.get("fund_code") or "")
     holding_errors = [
         f"{holding['stock_name']}: {holding['error']}"
         for holding in holding_results
         if holding.get("error")
     ]
+    errors = holding_errors + ([f"fund_nav: {nav_error}"] if nav_error else [])
     return {
         "name": name,
         "yesterday_close": synthetic_previous_close,
@@ -1437,14 +1543,16 @@ def build_top_holdings_monitor_row(
         "contribution": contribution,
         "source": "top_holdings_estimate",
         "symbol": fund_code,
-        "yesterday_date": "synthetic",
+        "yesterday_date": latest_nav["date"] if latest_nav else "synthetic",
         "today_date": date.today().isoformat(),
         "change": synthetic_current_close - synthetic_previous_close,
-        "history": [],
+        "history": nav_history,
+        "history_source": "eastmoney_fund_nav" if nav_history else "",
+        "category": "estimated",
         "return_method": "top_holdings_estimate",
         "holdings": holding_results,
-        "error": "; ".join(holding_errors),
-    }
+        "error": "; ".join(errors),
+    }, fund_code, nav_cache_item
 
 
 def build_direct_monitor_row(
@@ -1528,6 +1636,7 @@ def build_direct_monitor_row(
         "today_date": quote["date"],
         "change": quote.get("change"),
         "history": close_history,
+        "category": "direct",
     }
     cache_item = None
     if cache_changed:
@@ -1554,9 +1663,15 @@ def build_index_monitor_snapshot(
     close_cache = load_recent_close_cache()
     close_cache_items = close_cache.setdefault("items", {})
     close_cache_dirty = False
+    fund_nav_cache = load_fund_nav_cache()
+    fund_nav_cache_items = fund_nav_cache.setdefault("items", {})
+    fund_nav_cache_dirty = False
     quote_cache = {}
     secid_cache = {}
-    total_return = 0.0
+    direct_weight = 0.0
+    direct_contribution = 0.0
+    estimated_weight = 0.0
+    estimated_contribution = 0.0
     rows = []
     for name, weight in weights.items():
         source_config = index_sources[name]
@@ -1585,26 +1700,56 @@ def build_index_monitor_snapshot(
         if row is None:
             if not fallback_config:
                 raise ValueError(f"missing direct monitor source config: {name}")
-            row = build_top_holdings_monitor_row(
+            row, fund_code, nav_cache_item = build_top_holdings_monitor_row(
                 name,
                 weight,
                 fallback_config,
                 sources,
                 quote_cache,
                 secid_cache,
+                fund_nav_cache_items,
+                update_history=update_history,
             )
+            if fund_code and nav_cache_item:
+                fund_nav_cache_items[fund_code] = nav_cache_item
+                fund_nav_cache_dirty = True
 
         if cache_item:
             close_cache_items[name] = cache_item
             close_cache_dirty = True
-        total_return += row["contribution"]
+        if row.get("category") == "estimated":
+            estimated_weight += weight
+            estimated_contribution += row["contribution"]
+        else:
+            direct_weight += weight
+            direct_contribution += row["contribution"]
         rows.append(row)
     if close_cache_dirty:
         save_recent_close_cache(close_cache)
+    if fund_nav_cache_dirty:
+        save_fund_nav_cache(fund_nav_cache)
     rows.sort(key=lambda row: row["weight"], reverse=True)
+    total_weight = direct_weight + estimated_weight
+    direct_return = direct_contribution / direct_weight if direct_weight else 0.0
+    estimated_return = (
+        estimated_contribution / estimated_weight
+        if estimated_weight
+        else 0.0
+    )
+    total_return = direct_contribution + estimated_contribution
     return {
         "updated_at": datetime.now().isoformat(timespec="seconds"),
         "total_return": total_return,
+        "summary": {
+            "direct_weight": direct_weight,
+            "direct_return": direct_return,
+            "direct_contribution": direct_contribution,
+            "estimated_weight": estimated_weight,
+            "estimated_return": estimated_return,
+            "estimated_contribution": estimated_contribution,
+            "total_weight": total_weight,
+            "total_return": total_return,
+        },
         "rows": rows,
     }
 
